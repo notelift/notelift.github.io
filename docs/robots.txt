@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://notelift.github.io/sitemap.xml

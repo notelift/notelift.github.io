@@ -1,0 +1,88 @@
+/* Erzeugt aus Brand/tokens.json mit Tools/generate-tokens.py. Nicht von Hand ändern. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Farben, hell */
+  --ground: #FFFFFF;
+  --line: #C6C6C8;
+  --line-strong: #C7C7CC;
+  --accent: #0B5FBF;
+  --on-accent: #FFFFFF;
+  --confirmed: #146B32;
+  --attention: #A85400;
+  --attention-text: #7A3D00;
+  --critical: #C7261D;
+  --muted: #636366;
+  --card: #FFFFFF;
+  --surface: #F2F2F7;
+  --field-border: #808085;
+  --text: #1C1C1E;
+
+  /* Maße (1 pt = 1 px) */
+  --space-tight: 4px;
+  --space-small: 8px;
+  --space-medium: 12px;
+  --space-regular: 16px;
+  --space-large: 24px;
+  --space-section: 32px;
+  --space-block: 48px;
+  --space-hero: 96px;
+  --radius-medium: 12px;
+  --radius-large: 18px;
+  --tap-min: 44px;
+
+  /* Deckkraft */
+  --opacity-tint: 0.12;
+  --opacity-disabled: 0.4;
+
+  /* Schrift: Systemstapel, keine Webfonts */
+  --font-text: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Dunkel */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #000000;
+    --line: #38383A;
+    --line-strong: #48484A;
+    --accent: #5AA9FF;
+    --on-accent: #000000;
+    --confirmed: #3FD97F;
+    --attention: #FFB340;
+    --attention-text: #FFB340;
+    --critical: #FF6B60;
+    --muted: #9A9AA0;
+    --card: #1C1C1E;
+    --surface: #1C1C1E;
+    --field-border: #8E8E93;
+    --text: #F2F2F7;
+  }
+}
+
+/* Hell · Kontrast erhöht */
+@media (prefers-color-scheme: light) and (prefers-contrast: more) {
+  :root {
+    --accent: #00429C;
+    --confirmed: #0B4D22;
+    --attention: #7A3D00;
+    --attention-text: #5C2E00;
+    --critical: #94170F;
+    --muted: #48484D;
+    --surface: #EBEBF0;
+  }
+}
+
+/* Dunkel · Kontrast erhöht */
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --accent: #8CC4FF;
+    --confirmed: #6FE7A0;
+    --attention: #FFC773;
+    --attention-text: #FFC773;
+    --critical: #FF9A92;
+    --muted: #C7C7CC;
+    --card: #242426;
+    --surface: #242426;
+  }
+}
