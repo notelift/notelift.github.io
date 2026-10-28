@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """Bilder der Website aus den Markenquellen erzeugen.
 
-Liest Leitbild, Einführungsbilder, Lockups, Favicons und Vorschaubilder aus dem
-App-Repository und legt weboptimierte Fassungen unter docs/assets/img/ ab:
+Liest Leitbild, Kopfbilder, Einführungsbilder, Lockups, Favicons und
+Vorschaubilder aus dem App-Repository und legt weboptimierte Fassungen unter
+docs/assets/img/ ab:
 
 - Leitbild 16:9 (1920 x 1080) in 960 und 1920 Breite, dazu die quadratische
   Fassung für schmale Bildschirme in 540 und 1080, je hell und dunkel.
+- Kopfbilder der Unterseiten „Funktionen“ und „Datenschutz in der App“: 5:4
+  (2000 x 1600) in 600 und 1200 Breite, je hell und dunkel. Die Quelle hält den
+  Rand schon selbst, sie wird nur verkleinert, nicht zugeschnitten. WebP hier
+  verlustfrei: Die flachen Flächen bleiben exakt, der Grund trifft den
+  Seitengrund ohne Kante, und feine Formen wie die Punktlinie franst nicht aus.
 - Einführungsbilder als Web-Zuschnitt: Das Motiv hält wie im Original rund 8 %
   Abstand zu den Kanten, der leere Grund drumherum entfällt. Hell und dunkel
   bekommen denselben Ausschnitt (Vereinigung beider Motivflächen), damit beim
@@ -61,6 +67,15 @@ KEY_VISUALS = [
     ("Brand/brand-key-visual-square-dark.png", "key-visual-square-dark", (540, 1080)),
 ]
 
+# Kopfbilder der Unterseiten: Quelle, Zielname; Ausgabemaße (1x und 2x), 5:4
+HEADS = [
+    ("Brand/brand-web-features.png", "head-features"),
+    ("Brand/brand-web-features-dark.png", "head-features-dark"),
+    ("Brand/brand-web-privacy.png", "head-privacy"),
+    ("Brand/brand-web-privacy-dark.png", "head-privacy-dark"),
+]
+HEAD_SIZES = ((600, 480), (1200, 960))
+
 # Dateien, die unverändert übernommen werden
 COPY = [
     ("Brand/brand-lockup-horizontal-light.svg", "lockup-horizontal-light.svg"),
@@ -86,11 +101,14 @@ def flatten(img: Image.Image) -> Image.Image:
     return img.convert("RGB")
 
 
-def save_pair(img: Image.Image, stem: str) -> list[str]:
+def save_pair(img: Image.Image, stem: str, lossless: bool = False) -> list[str]:
     png = OUT / f"{stem}.png"
     webp = OUT / f"{stem}.webp"
     img.save(png, optimize=True)
-    img.save(webp, quality=90, method=6)
+    if lossless:
+        img.save(webp, lossless=True, quality=100, method=6)
+    else:
+        img.save(webp, quality=90, method=6)
     return [png.name, webp.name]
 
 
@@ -103,6 +121,25 @@ def build_scaled(src: Path, stem: str, widths: tuple[int, ...]) -> list[str]:
         scaled = img if width == img.width else img.resize((width, height), Image.LANCZOS)
         written += save_pair(scaled, f"{stem}-{width}")
     return written
+
+
+def build_heads(app: Path, missing: list[str]) -> None:
+    """Kopfbilder: fest auf HEAD_SIZES verkleinert; eine Quelle, die nicht 5:4 ist, bleibt liegen."""
+    aspect = HEAD_SIZES[0][0] / HEAD_SIZES[0][1]
+    for rel, stem in HEADS:
+        src = app / rel
+        if not src.exists():
+            missing.append(rel)
+            continue
+        img = flatten(Image.open(src))
+        if abs(img.width / img.height - aspect) > 0.005:
+            missing.append(f"{rel} ({img.width} x {img.height}, nicht 5:4)")
+            continue
+        written = []
+        for width, height in HEAD_SIZES:
+            scaled = img.resize((width, height), Image.LANCZOS)
+            written += save_pair(scaled, f"{stem}-{width}", lossless=True)
+        print(f"{rel} -> {', '.join(written)}")
 
 
 def motif_box(img: Image.Image) -> tuple[int, int, int, int]:
@@ -189,6 +226,7 @@ def main() -> int:
             missing.append(rel)
             continue
         print(f"{rel} -> {', '.join(build_scaled(src, stem, widths))}")
+    build_heads(app, missing)
     build_crops(app, config["app_dir"], missing)
     for rel, name in COPY:
         src = app / rel
@@ -202,7 +240,7 @@ def main() -> int:
         build_ico(fav16, fav32)
         print("favicon.ico (16/32) aus den Favicon-PNGs")
     if missing:
-        print("\nNicht gefunden (vorhandene Dateien bleiben):")
+        print("\nNicht gefunden oder nicht im Sollmaß (vorhandene Dateien bleiben):")
         for rel in missing:
             print(f"  {rel}")
     return 0
