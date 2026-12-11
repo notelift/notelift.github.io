@@ -1,5 +1,6 @@
-/* Notelift · Website. Mobiles Menü, Kopfzeile beim Scrollen, dezentes Einblenden.
-   Ohne Skript bleibt alles sichtbar und bedienbar. Keine Cookies, kein Speicher, keine Anfragen. */
+/* Notelift · Website. Mobiles Menü, Kopfzeile beim Scrollen, dezentes Einblenden, Beispiel
+   (Knopf und einmaliger Ablauf). Ohne Skript bleibt alles sichtbar und bedienbar.
+   Keine Cookies, kein Speicher, keine Anfragen. */
 (function () {
   "use strict";
 
@@ -79,6 +80,7 @@
     if (!header || !sentinel || !("IntersectionObserver" in window)) {
       return;
     }
+    header.classList.add("is-watched");
     new IntersectionObserver(function (entries) {
       header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
     }).observe(sentinel);
@@ -105,10 +107,124 @@
     });
   }
 
+  // „Hinzufügen“ im Beispiel wird ein echter Knopf. Gespeichert wird nichts.
+  function initAddButton() {
+    var label = document.querySelector("span.demo__add");
+    if (!label) {
+      return;
+    }
+    var status = document.querySelector("[data-add-status]");
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = label.className;
+    while (label.firstChild) {
+      button.appendChild(label.firstChild);
+    }
+    label.parentNode.replaceChild(button, label);
+    var path = button.querySelector("path");
+    var text = button.lastChild;
+    var added = false;
+    button.addEventListener("click", function () {
+      added = !added;
+      button.classList.add("is-touched");
+      button.classList.toggle("is-added", added);
+      if (path) {
+        path.setAttribute("d", added ? "M5 12.5l4.5 4.5L19 7.5" : "M12 5v14M5 12h14");
+      }
+      if (text && text.nodeType === 3) {
+        text.nodeValue = added ? "Hinzugefügt" : "Hinzufügen";
+      }
+      if (status) {
+        status.textContent = added ? "Hinzugefügt. Das ist nur ein Beispiel, gespeichert wurde nichts." : "";
+      }
+    });
+  }
+
+  // Das Beispiel läuft einmal ab, wenn es wirklich im Bild ist: erst der Brief, dann die Karte.
+  // Auf dem iPhone liegt die Karte unter dem Brief; sie wartet, bis sie selbst zu sehen ist.
+  function initDemo() {
+    var demo = document.querySelector(".demo");
+    if (!demo || !canReveal) {
+      return;
+    }
+    var paper = demo.querySelector(".demo__paper");
+    var card = demo.querySelector(".demo__card");
+    if (!paper || !card) {
+      demo.classList.add("is-visible", "is-arrived", "is-settled");
+      return;
+    }
+    var lead = 1500;
+    var startedAt = 0;
+    var cardSeen = false;
+    var done = false;
+
+    function arrive() {
+      demo.classList.add("is-arrived");
+    }
+
+    function check() {
+      if (done || !startedAt || !cardSeen) {
+        return;
+      }
+      done = true;
+      window.setTimeout(arrive, Math.max(0, lead - (Date.now() - startedAt)));
+    }
+
+    function start(skipLead) {
+      if (startedAt) {
+        return;
+      }
+      demo.classList.add("is-visible");
+      startedAt = Date.now() - (skipLead ? lead : 0);
+      // Marker: 0,2 s Verzögerung und 1 s Dauer, danach ruhender Zustand.
+      window.setTimeout(function () {
+        demo.classList.add("is-settled");
+      }, 1300);
+    }
+
+    // Auslösen, sobald das Element über den unteren Rand hinaus ins Bild ragt; das ist bei
+    // jeder Elementhöhe und jeder Vergrößerung erreichbar.
+    function watch(target, margin, seen) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              observer.disconnect();
+              seen();
+            }
+          });
+        },
+        { threshold: 0, rootMargin: "0px 0px -" + margin + " 0px" }
+      );
+      observer.observe(target);
+    }
+
+    // Tastatur: Der Fokus darf nie auf einem unsichtbaren Knopf landen.
+    demo.addEventListener("focusin", function () {
+      done = true;
+      start(true);
+      arrive();
+    });
+
+    watch(paper, "35%", function () {
+      start(false);
+      check();
+    });
+    watch(card, "15%", function () {
+      cardSeen = true;
+      // Karte vor dem Brief im Bild (von unten gescrollt, wiederhergestellte Position):
+      // ist der Brief schon fast oder ganz aus dem Bild, entfällt die Wartezeit.
+      start(paper.getBoundingClientRect().bottom < window.innerHeight * 0.25);
+      check();
+    });
+  }
+
   function init() {
     initMenu();
     initHeader();
     initReveal();
+    initAddButton();
+    initDemo();
   }
 
   if (document.readyState === "loading") {

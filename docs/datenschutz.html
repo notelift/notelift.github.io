@@ -58,7 +58,6 @@
 <div class="container">
 <div class="legal">
 <div id="de" class="legal-part">
-    <p class="eyebrow">Rechtliches</p>
     <h1>Datenschutzerklärung</h1>
 
     <p class="lang-switch">
@@ -158,7 +157,7 @@
     <h3 id="server-analyse">4.1 Analyse von Scans und Chatnachrichten (nur nach Einwilligung)</h3>
     <p>Erst nachdem du der Datenübermittlung ausdrücklich zugestimmt hast (Abschnitt 5), übermittelt die App zur Analyse an den Notelift-Server:</p>
     <ul>
-      <li><strong>Beim Scannen:</strong> den lokal erkannten Text der jeweiligen Dokumentseite sowie technische Begleitdaten (Sprach- und Regionseinstellung, Zeitzone, Referenzdatum, eine zufällige Anfrage-ID). Das Foto selbst wird <strong>nicht</strong> übermittelt: Die App sendet technisch nur den erkannten Text, und der Server ist im Betrieb zusätzlich auf reine Textauswertung eingestellt. Reicht der erkannte Text einer Seite für eine Auswertung nicht aus, meldet die App dies — eine Übermittlung des Fotos findet auch dann nicht statt.</li>
+      <li><strong>Beim Scannen:</strong> den lokal erkannten Text der jeweiligen Dokumentseite sowie technische Begleitdaten (Sprach- und Regionseinstellung, Zeitzone, Referenzdatum, eine zufällige Anfrage-ID). Das Foto selbst wird <strong>nicht</strong> übermittelt: Die App sendet technisch nur den erkannten Text, und der Server ist im Betrieb zusätzlich auf reine Textauswertung eingestellt. Reicht der erkannte Text einer Seite für eine Auswertung nicht aus, meldet die App dies; eine Übermittlung des Fotos findet auch dann nicht statt.</li>
       <li><strong>Im Chat:</strong> deine Nachricht zusammen mit bis zu 10 vorherigen Nachrichten des Chatverlaufs sowie dieselben technischen Begleitdaten. An Mistral AI leitet der Server von den vorherigen Nachrichten im Gratis-Tarif höchstens 4 und mit Notelift Pro höchstens 10 weiter.</li>
     </ul>
     <p>
@@ -190,7 +189,7 @@
     </p>
     <p>
       Der Kontingent-Datensatz enthält nur die Zählerstände, den Kontingentmonat und
-      ein stabiles, aus deiner Apple-Benutzerkennung mittels HMAC gebildetes Pseudonym —
+      ein stabiles, aus deiner Apple-Benutzerkennung mittels HMAC gebildetes Pseudonym,
       keine Scan- oder Chatinhalte und nicht die Apple-Benutzerkennung im Klartext. Die
       Pseudonymisierung macht diesen Datensatz <strong>nicht anonym</strong>; er bleibt
       ein personenbezogenes Datum. Damit die Gratis-Grenze nicht durch Löschen und
@@ -261,7 +260,7 @@
     <p>
       Gescannte Dokumente und Chatnachrichten können im Einzelfall besondere Kategorien
       personenbezogener Daten im Sinne von Art. 9 Abs. 1 DSGVO enthalten oder erkennen
-      lassen — etwa Angaben zur Gesundheit, zum Sexualleben, zu religiösen oder
+      lassen, etwa Angaben zur Gesundheit, zum Sexualleben, zu religiösen oder
       weltanschaulichen Überzeugungen, zu politischen Meinungen oder zu einer
       Gewerkschaftszugehörigkeit. Der Einwilligungsdialog weist auf solche Angaben hin und
       bittet darum, keine Dokumente zu scannen, die du nicht analysieren lassen möchtest.
@@ -276,7 +275,7 @@
       Textversion bei jeder Analyse-Anfrage mit; der Server prüft, ob der mitgesendete
       Nachweis einer gültigen Fassung des Einwilligungstexts entspricht, weist Anfragen ohne gültige
       Einwilligung ab und protokolliert zu einer mittels HMAC pseudonymisierten Kennung,
-      wann welche Textversion erstmals und zuletzt nachgewiesen wurde — weder Inhalte noch
+      wann welche Textversion erstmals und zuletzt nachgewiesen wurde; weder Inhalte noch
       die Apple-Benutzerkennung im Klartext werden dabei gespeichert. Ändert sich das Konto
       oder der Einwilligungstext inhaltlich, fragt die App erneut; eine frühere
       Einwilligung gilt weder für eine andere Person noch für einen Text, den du nie
@@ -356,7 +355,7 @@
     <p>
       Scannen und Chat stehen bereits im Gratis-Tarif mit 5 analysierten Seiten und
       3 Chat-Anfragen pro UTC-Kalendermonat zur Verfügung. Das optionale Abonnement
-      Notelift Pro (in Deutschland derzeit 4,99&nbsp;€ im Monat; verbindlich ist der Preis,
+      Notelift Pro (in Deutschland derzeit 4,99&nbsp;€ im Monat oder 49,99&nbsp;€ im Jahr; verbindlich ist der Preis,
       den Apple vor dem Kauf anzeigt) erweitert diese Kontingente auf bis zu 250 Seiten
       und 300 Chat-Anfragen pro UTC-Kalendermonat und wird als In-App-Kauf über Apple
       (StoreKit) abgeschlossen. Die gesamte Zahlungsabwicklung erfolgt durch Apple über
@@ -389,7 +388,7 @@
     <h2 id="speicherdauer">8. Speicherdauer</h2>
     <ul>
       <li><strong>Auf dem Gerät:</strong> Offene Vorschläge und Chatverlauf bleiben gespeichert, bis du sie in der App löschst, dich abmeldest oder die App entfernst. Den Verlauf „Gespeichert“ hebt Notelift höchstens 12 Monate und höchstens 200 Einträge lang auf (Abschnitt 3). Den zuletzt gewählten Kalender und die zuletzt gewählte Liste merkt sich die App, bis du eine andere Wahl triffst, dich abmeldest oder die lokalen Daten löschst. Die schmale Datei für die Widgets wird bei jeder Änderung der Prüfliste überschrieben und beim Abmelden gelöscht. Übergaben aus der Teilen-Ansicht löscht die App beim nächsten Öffnen, nicht abgeholte nach höchstens sieben Tagen (Abschnitt 3). Sitzungs-Tokens verfallen automatisch (Zugriffs-Token nach 15 Minuten, Erneuerungs-Token nach 30 Tagen) und werden beim Abmelden oder Löschen des Kontos entfernt. Aufbereitete Bilder und vollständige Texterkennungsergebnisse werden nicht dauerhaft gespeichert, mit Ausnahme noch nicht abgeholter Übergaben aus der Teilen-Ansicht (höchstens sieben Tage).</li>
-      <li><strong>Auf dem Server:</strong> Rohbilder und Anfrageinhalte werden nicht dauerhaft gespeichert. Erfolgreiche Analyseantworten verfallen nach 15 Minuten. Das Apple-Refresh-Token wird für die Dauer des Kontos gespeichert und bei Kontolöschung widerrufen und gelöscht. Die Abo-Angaben aus Abschnitt 7 werden mit dem Konto gelöscht, nach Ablauf eines Abos spätestens nach 35 Tagen. Der pseudonyme Kontingent-Datensatz wird nur bis zum Ende des jeweiligen UTC-Kontingentmonats geführt; bei einer Kontolöschung im laufenden Monat bleibt er bis zu diesem Zeitpunkt bestehen und wird dann automatisch gelöscht. Den Einwilligungsnachweis (HMAC-pseudonyme Kennung, Textversion, Zeitpunkte — keine Inhalte und keine Apple-Benutzerkennung im Klartext) bewahren wir bis zu drei Jahre nach dem letzten serverseitigen Nachweis auf. Mit ihm müssen wir belegen können, dass eine Verarbeitung rechtmäßig war (Art. 5 Abs. 2, Art. 7 Abs. 1 DSGVO). Rechtsgrundlage ist Art. 6 Abs. 1 lit. c i.&nbsp;V.&nbsp;m. Art. 7 Abs. 1 DSGVO. Den inhaltsfreien, HMAC-pseudonymen Sitzungssperrwert bewahren wir nach einer Kontolöschung höchstens 30 Tage auf, weil ein bereits ausgegebenes Erneuerungs-Token höchstens so lange gültig ist (Art. 6 Abs. 1 lit. f DSGVO); danach löscht ihn ein zeitgesteuerter Lauf. Zu Protokollen siehe Abschnitt 4.3.</li>
+      <li><strong>Auf dem Server:</strong> Rohbilder und Anfrageinhalte werden nicht dauerhaft gespeichert. Erfolgreiche Analyseantworten verfallen nach 15 Minuten. Das Apple-Refresh-Token wird für die Dauer des Kontos gespeichert und bei Kontolöschung widerrufen und gelöscht. Die Abo-Angaben aus Abschnitt 7 werden mit dem Konto gelöscht, nach Ablauf eines Abos spätestens nach 35 Tagen. Der pseudonyme Kontingent-Datensatz wird nur bis zum Ende des jeweiligen UTC-Kontingentmonats geführt; bei einer Kontolöschung im laufenden Monat bleibt er bis zu diesem Zeitpunkt bestehen und wird dann automatisch gelöscht. Den Einwilligungsnachweis (HMAC-pseudonyme Kennung, Textversion, Zeitpunkte; keine Inhalte und keine Apple-Benutzerkennung im Klartext) bewahren wir bis zu drei Jahre nach dem letzten serverseitigen Nachweis auf. Mit ihm müssen wir belegen können, dass eine Verarbeitung rechtmäßig war (Art. 5 Abs. 2, Art. 7 Abs. 1 DSGVO). Rechtsgrundlage ist Art. 6 Abs. 1 lit. c i.&nbsp;V.&nbsp;m. Art. 7 Abs. 1 DSGVO. Den inhaltsfreien, HMAC-pseudonymen Sitzungssperrwert bewahren wir nach einer Kontolöschung höchstens 30 Tage auf, weil ein bereits ausgegebenes Erneuerungs-Token höchstens so lange gültig ist (Art. 6 Abs. 1 lit. f DSGVO); danach löscht ihn ein zeitgesteuerter Lauf. Zu Protokollen siehe Abschnitt 4.3.</li>
       <li><strong>Sicherungskopien:</strong> Den Datenspeicher des Servers sichern wir jede Nacht als in sich stimmige Kopie auf dem Server in Nürnberg. Sicherungskopien bewahren wir 14 Tage auf. Schlägt eine nächtliche Sicherung fehl, bleiben die vorhandenen Kopien bis zur nächsten erfolgreichen Sicherung erhalten. Gelöschte Daten verschwinden aus den Sicherungen, sobald die letzte Kopie gelöscht ist, die sie noch enthält; das gilt auch für Datensätze, die nach Ablauf der oben genannten Fristen gelöscht werden. Die Protokolle des Servers sind nicht Teil dieser Sicherungen. Nach dem Ende unseres Vertrags löscht netcup unsere Daten; in etwaigen Sicherungen von netcup werden sie nach höchstens 14 Tagen gelöscht.</li>
       <li><strong>Bei Mistral AI:</strong> Mistral AI speichert deine Texte und die erzeugten Vorschläge nur so lange, wie für die Erzeugung der Antwort nötig; eine darüber hinausgehende Speicherung ist für unser Konto ausgeschlossen (Zero Data Retention). Eine Nutzung deiner Texte zum Training der Modelle von Mistral haben wir in unserem Konto ausgeschlossen.</li>
       <li><strong>Bei unserem Hosting-Anbieter netcup:</strong> Protokolle des Servers etwa 7 Tage, höchstens 8 (Abschnitt 4.3), Sicherungskopien 14 Tage (siehe oben).</li>
@@ -405,9 +404,9 @@
     <ul>
       <li><strong>Mistral AI</strong> (Gesellschaft französischen Rechts, eingetragen in Paris unter der Nummer 952 418 325), 15 rue des Halles, 75001 Paris, Frankreich, wertet in unserem Auftrag den nach Abschnitt 4.1 übermittelten Text aus und erzeugt daraus Vorschläge (Auftragsverarbeitung nach Art. 28 DSGVO auf Grundlage des Data Processing Addendum von Mistral in der Fassung vom 27. Juli 2026). Das Bild wird nicht übermittelt. Mistral erhält von uns keine Kontokennung, sondern nur den Text sowie Sprach-, Zeitzonen- und Datumsangaben. Notelift nutzt den EU-Endpunkt von Mistral (api.eu.mistral.ai). Mistral setzt Unterauftragsverarbeiter ein, darunter Konzerngesellschaften und Dienstleister außerhalb des EWR, etwa in den USA. Übermittlungen dorthin stützt Mistral nach seinem Data Processing Addendum auf Angemessenheitsbeschlüsse der EU-Kommission oder auf geeignete Garantien wie EU-Standardvertragsklauseln (Art. 45, Art. 46 Abs. 2 lit. c DSGVO).</li>
       <li><strong>netcup GmbH</strong>, Emmy-Noether-Str. 10, 76131 Karlsruhe, Deutschland, stellt uns den Server bereit, auf dem der Notelift-Server läuft (Auftragsverarbeitung nach Art. 28 DSGVO auf Grundlage der Vereinbarung zur Auftragsverarbeitung, von netcup unterzeichnet am 16. Oktober 2026). Der Server steht in einem Rechenzentrum in Nürnberg (Deutschland). Dort liegen auch der Datenspeicher des Notelift-Servers, eine Datenbankdatei auf der Festplatte des Servers, die Protokolle (Abschnitt 4.3) und die Sicherungen (Abschnitt 8). netcup gehört zur Unternehmensgruppe Anexia mit Sitz in Österreich. Als weitere Auftragsverarbeiter setzt netcup die Konzerngesellschaften Anexia Holding GmbH (Klagenfurt, Österreich; Unterstützungsleistungen, etwa bei der Abrechnung) und Anexia Cloud Solutions GmbH (Klagenfurt, Österreich, und Karlsruhe, Deutschland; Infrastruktur im Rechenzentrum und Personal) ein, alle in der EU.</li>
-      <li><strong>Apple</strong> — Anmeldung (Sign in with Apple) und Zahlungsabwicklung (In-App-Kauf) als eigenständiger Verantwortlicher im Rahmen deines Apple-Accounts.</li>
-      <li><strong>GitHub</strong> — Bereitstellung dieser Website (Abschnitt 14).</li>
-      <li><strong>Google</strong> — Betrieb unseres E-Mail-Postfachs, wenn du uns per E-Mail schreibst (Abschnitt 13).</li>
+      <li><strong>Apple</strong>: Anmeldung (Sign in with Apple) und Zahlungsabwicklung (In-App-Kauf) als eigenständiger Verantwortlicher im Rahmen deines Apple-Accounts.</li>
+      <li><strong>GitHub</strong>: Bereitstellung dieser Website (Abschnitt 14).</li>
+      <li><strong>Google</strong>: Betrieb unseres E-Mail-Postfachs, wenn du uns per E-Mail schreibst (Abschnitt 13).</li>
     </ul>
     <p>
       Für das Hosting des Notelift-Servers übermitteln wir keine Daten in Länder außerhalb
@@ -439,10 +438,10 @@
     <ul>
       <li>Auskunft (Art. 15 DSGVO),</li>
       <li>Berichtigung (Art. 16 DSGVO),</li>
-      <li>Löschung (Art. 17 DSGVO) — die Kontolöschung kannst du direkt in der App auslösen,</li>
+      <li>Löschung (Art. 17 DSGVO; die Kontolöschung kannst du direkt in der App auslösen),</li>
       <li>Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
       <li>Datenübertragbarkeit (Art. 20 DSGVO),</li>
-      <li>Widerspruch (Art. 21 DSGVO) — siehe Abschnitt 10.2,</li>
+      <li>Widerspruch (Art. 21 DSGVO; siehe Abschnitt 10.2),</li>
       <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO), in der App direkt über die Einstellungen möglich.</li>
     </ul>
 
@@ -450,11 +449,11 @@
     <div class="callout">
       <p><strong>Dein Widerspruchsrecht nach Art. 21 DSGVO</strong></p>
       <p>
-        Verarbeiten wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO — das betrifft
+        Verarbeiten wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (das betrifft
         den Kontingent-Datensatz (Abschnitt 4.2), die Protokolle und die Anfragezählung
         (Abschnitt 4.3), Angaben über andere Personen (Abschnitt 5.2), den Sitzungssperrwert nach einer Kontolöschung (Abschnitte 6 und
         8), sonstige Anfragen per E-Mail (Abschnitt 13) und die Bereitstellung dieser
-        Website (Abschnitt 14) —, kannst du aus Gründen, die sich aus deiner besonderen
+        Website (Abschnitt 14)), kannst du aus Gründen, die sich aus deiner besonderen
         Situation ergeben, jederzeit widersprechen. Wir verarbeiten diese Daten dann nicht
         weiter, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die
         deine Interessen, Rechte und Freiheiten überwiegen, etwa die Abwehr von Missbrauch,
@@ -662,7 +661,7 @@
     <h4 id="en-server-analysis">4.1 Analysis of scans and chat messages (only after consent)</h4>
     <p>Only after you have explicitly consented to data transmission (Section 5) does the app transmit the following to the Notelift server for analysis:</p>
     <ul>
-      <li><strong>When scanning:</strong> the locally recognized text of the respective document page together with technical metadata (language and region setting, time zone, reference date, a random request ID). The photo itself is <strong>not</strong> transmitted: technically, the app sends only the recognized text, and the server is additionally configured for text-only analysis in operation. If the recognized text of a page is not sufficient for analysis, the app reports this — the photo is not transmitted in that case either.</li>
+      <li><strong>When scanning:</strong> the locally recognized text of the respective document page together with technical metadata (language and region setting, time zone, reference date, a random request ID). The photo itself is <strong>not</strong> transmitted: technically, the app sends only the recognized text, and the server is additionally configured for text-only analysis in operation. If the recognized text of a page is not sufficient for analysis, the app reports this; the photo is not transmitted in that case either.</li>
       <li><strong>In chat:</strong> your message together with up to 10 previous messages from the chat history and the same technical metadata. Of the previous messages, the server forwards no more than 4 to Mistral AI in the Free tier and no more than 10 with Notelift Pro.</li>
     </ul>
     <p>
@@ -692,7 +691,7 @@
     </p>
     <p>
       The quota record contains only the counter values, the quota month, and a stable
-      pseudonym derived from your Apple user identifier using HMAC — no scan or chat
+      pseudonym derived from your Apple user identifier using HMAC, with no scan or chat
       content and not the raw Apple user identifier. Pseudonymization does
       <strong>not</strong> make this record anonymous; it remains personal data. To prevent
       the Free limit from being bypassed by deleting and immediately recreating an account,
@@ -758,7 +757,7 @@
     </p>
     <p>
       Scanned documents and chat messages may in individual cases contain or reveal special
-      categories of personal data within the meaning of Art. 9(1) GDPR — for example
+      categories of personal data within the meaning of Art. 9(1) GDPR, for example
       information about health, sex life, religious or philosophical beliefs, political
       opinions, or trade-union membership. The consent dialog points out such information
       and asks you not to scan documents you would rather not have analyzed. Where the text
@@ -771,8 +770,8 @@
       Section 3. The app additionally includes the time and text version with every
       analysis request; the server checks that the proof sent along corresponds to a valid
       version of the consent text, rejects requests without valid consent, and records against an
-      HMAC-pseudonymized identifier when each text version was first and last demonstrated
-      — neither content nor the raw Apple user identifier is stored in the process. If the
+      HMAC-pseudonymized identifier when each text version was first and last demonstrated;
+      neither content nor the raw Apple user identifier is stored in the process. If the
       account or consent text changes, the app asks again; earlier consent does not extend
       to another person or to a text you never saw.
     </p>
@@ -845,7 +844,7 @@
     <p>
       Scanning and chat are already available in the Free tier with 5 analyzed pages and
       3 chat requests per UTC calendar month. The optional Notelift Pro subscription
-      (currently €4.99 per month in Germany; the price Apple shows before purchase is
+      (currently €4.99 per month or €49.99 per year in Germany; the price Apple shows before purchase is
       binding) increases these quotas to up to 250 pages and 300 chat requests per UTC
       calendar month and is purchased as an in-app purchase through Apple (StoreKit). All
       payment processing is carried out by Apple through your Apple Account. Notelift
@@ -877,7 +876,7 @@
     <h3 id="en-retention">8. Retention periods</h3>
     <ul>
       <li><strong>On the device:</strong> Open suggestions and chat history remain stored until you delete them in the app, sign out, or remove the app. Notelift keeps the “Saved” history for at most 12 months and at most 200 entries (Section 3). The app remembers the calendar and list you chose last until you choose differently, sign out, or delete the local data. The small file backing the widgets is overwritten whenever the review list changes and deleted when you sign out. The app deletes hand-overs from the share sheet the next time it is opened, and uncollected ones after no more than seven days (Section 3). Session tokens expire automatically (access token after 15 minutes, refresh token after 30 days) and are removed when you sign out or delete the account. Prepared images and full text recognition results are not stored permanently, except for hand-overs from the share sheet that have not yet been collected (no more than seven days).</li>
-      <li><strong>On the server:</strong> Raw images and request contents are not stored permanently. Successful analysis responses expire after 15 minutes. The Apple refresh token is stored for the lifetime of the account and is revoked and deleted upon account deletion. The subscription information from Section 7 is deleted with the account and no later than 35 days after a subscription expires. The pseudonymous quota record is kept only until the end of its UTC quota month; if an account is deleted during that month, the record remains until that point and is then deleted automatically. We retain the consent evidence (HMAC-pseudonymized identifier, text version, timestamps — no content and no raw Apple user identifier) for up to three years after its last server-side demonstration. We must be able to use it to show that processing was lawful (Art. 5(2), Art. 7(1) GDPR). The legal basis is Art. 6(1)(c) in conjunction with Art. 7(1) GDPR. After account deletion, we retain the content-free, HMAC-pseudonymized session-revocation value for no more than 30 days, because an already issued refresh token remains valid for at most that long (Art. 6(1)(f) GDPR); a scheduled sweep then deletes it. For logs, see Section 4.3.</li>
+      <li><strong>On the server:</strong> Raw images and request contents are not stored permanently. Successful analysis responses expire after 15 minutes. The Apple refresh token is stored for the lifetime of the account and is revoked and deleted upon account deletion. The subscription information from Section 7 is deleted with the account and no later than 35 days after a subscription expires. The pseudonymous quota record is kept only until the end of its UTC quota month; if an account is deleted during that month, the record remains until that point and is then deleted automatically. We retain the consent evidence (HMAC-pseudonymized identifier, text version, timestamps; no content and no raw Apple user identifier) for up to three years after its last server-side demonstration. We must be able to use it to show that processing was lawful (Art. 5(2), Art. 7(1) GDPR). The legal basis is Art. 6(1)(c) in conjunction with Art. 7(1) GDPR. After account deletion, we retain the content-free, HMAC-pseudonymized session-revocation value for no more than 30 days, because an already issued refresh token remains valid for at most that long (Art. 6(1)(f) GDPR); a scheduled sweep then deletes it. For logs, see Section 4.3.</li>
       <li><strong>Backups:</strong> We back up the server’s data storage every night as an internally consistent copy on the server in Nuremberg. We keep backups for 14 days. If a nightly backup fails, the existing copies are kept until the next successful backup. Deleted data disappears from the backups once the last copy that still contains it has been deleted; this also applies to records deleted when the periods stated above expire. The server’s logs are not part of these backups. After our contract ends, netcup deletes our data; in any backups held by netcup, it is deleted after no more than 14 days.</li>
       <li><strong>At Mistral AI:</strong> Mistral AI stores your text and the generated suggestions only for as long as necessary to generate the response; any further retention is excluded for our account (zero data retention). We have excluded the use of your text for training Mistral’s models in our account.</li>
       <li><strong>At our hosting provider netcup:</strong> server logs about 7 days, at most 8 (Section 4.3), backups 14 days (see above).</li>
@@ -893,9 +892,9 @@
     <ul>
       <li><strong>Mistral AI</strong> (a French company registered in Paris under number 952 418 325), 15 rue des Halles, 75001 Paris, France, analyzes on our behalf the text transmitted under Section 4.1 and generates suggestions from it (processing under Art. 28 GDPR on the basis of Mistral’s Data Processing Addendum as of 27 July 2026). The image is not transmitted. Mistral receives no account identifier from us, only the text together with language, time zone, and date information. Notelift uses Mistral’s EU endpoint (api.eu.mistral.ai). Mistral uses sub-processors, including group companies and service providers outside the EEA, for example in the USA. According to its Data Processing Addendum, Mistral bases transfers there on adequacy decisions of the European Commission or on appropriate safeguards such as EU Standard Contractual Clauses (Art. 45, Art. 46(2)(c) GDPR).</li>
       <li><strong>netcup GmbH</strong>, Emmy-Noether-Str. 10, 76131 Karlsruhe, Germany, provides the server on which the Notelift server runs (processing under Art. 28 GDPR on the basis of the data processing agreement signed by netcup on 16 October 2026). The server is located in a data center in Nuremberg (Germany). The Notelift server’s data storage, a database file on the server’s disk, the logs (Section 4.3), and the backups (Section 8) are kept there as well. netcup belongs to the Anexia group of companies, headquartered in Austria. As further processors, netcup uses the group companies Anexia Holding GmbH (Klagenfurt, Austria; support services, for example billing) and Anexia Cloud Solutions GmbH (Klagenfurt, Austria, and Karlsruhe, Germany; data center infrastructure and personnel), all in the EU.</li>
-      <li><strong>Apple</strong> — sign-in (Sign in with Apple) and payment processing (in-app purchase) as an independent controller within the scope of your Apple Account.</li>
-      <li><strong>GitHub</strong> — hosting of this website (Section 14).</li>
-      <li><strong>Google</strong> — operation of our e-mail mailbox when you contact us by e-mail (Section 13).</li>
+      <li><strong>Apple</strong>: sign-in (Sign in with Apple) and payment processing (in-app purchase) as an independent controller within the scope of your Apple Account.</li>
+      <li><strong>GitHub</strong>: hosting of this website (Section 14).</li>
+      <li><strong>Google</strong>: operation of our e-mail mailbox when you contact us by e-mail (Section 13).</li>
     </ul>
     <p>
       For hosting the Notelift server, we transfer no data to countries outside the EU and
@@ -926,10 +925,10 @@
     <ul>
       <li>access (Art. 15 GDPR),</li>
       <li>rectification (Art. 16 GDPR),</li>
-      <li>erasure (Art. 17 GDPR) — you can trigger account deletion directly in the app,</li>
+      <li>erasure (Art. 17 GDPR; you can trigger account deletion directly in the app),</li>
       <li>restriction of processing (Art. 18 GDPR),</li>
       <li>data portability (Art. 20 GDPR),</li>
-      <li>objection (Art. 21 GDPR) — see Section 10.2,</li>
+      <li>objection (Art. 21 GDPR; see Section 10.2),</li>
       <li>withdrawal of consent with effect for the future (Art. 7(3) GDPR), available directly in the app’s settings.</li>
     </ul>
 
@@ -937,10 +936,10 @@
     <div class="callout">
       <p><strong>Your right to object under Art. 21 GDPR</strong></p>
       <p>
-        Where we process data on the basis of Art. 6(1)(f) GDPR — this concerns the quota
+        Where we process data on the basis of Art. 6(1)(f) GDPR (this concerns the quota
         record (Section 4.2), the logs and request counting (Section 4.3), information
         about other people (Section 5.2), the session-revocation value after account deletion (Sections 6 and 8), other e-mail
-        inquiries (Section 13), and the provision of this website (Section 14) — you may
+        inquiries (Section 13), and the provision of this website (Section 14)), you may
         object at any time on grounds relating to your particular situation. We will then
         no longer process this data unless we can demonstrate compelling legitimate grounds
         that override your interests, rights, and freedoms, such as preventing abuse, or the
@@ -1049,7 +1048,6 @@
     <div class="site-footer__grid">
       <div class="site-footer__brand">
         <a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/lockup-horizontal-dark.svg"><img src="assets/img/lockup-horizontal-light.svg" width="102" height="32" alt="Notelift"></picture></a>
-        <p>Aus Papier wird Termin. Termine aus Fotos, du prüfst.</p>
       </div>
       <nav aria-labelledby="fuss-produkt">
         <h2 id="fuss-produkt">Produkt</h2>
